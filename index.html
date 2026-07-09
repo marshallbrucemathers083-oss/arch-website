@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arch Elite — Modern Arch Linux Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0a0f14;
+--card:#0f1720;
+--muted:#94a3b8;
+--accent:#1793d1;
+--white:#ffffff;
+--radius:18px;
+font-family:'Inter',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#0f1c2a,#060b10 60%);color:var(--white)}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;max-width:1200px;margin:auto}
+.logo{background:var(--accent);width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted);font-size:14px}
+nav a:hover{color:white}
+.btn-outline{border:1px solid var(--accent);padding:10px 18px;border-radius:999px;color:var(--accent);text-decoration:none;font-weight:600}
+
+/* HERO */
+.hero{max-width:1200px;margin:60px auto;padding:0 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:52px;margin:0 0 20px}
+.hero p{color:var(--muted);line-height:1.7}
+.btn-main{display:inline-block;margin-top:28px;background:var(--accent);color:#000;padding:14px 26px;border-radius:14px;font-weight:800;text-decoration:none}
+.hero-card{background:linear-gradient(145deg,#0f1720,#0b1118);border-radius:var(--radius);padding:28px;box-shadow:0 0 80px rgba(23,147,209,0.25)}
+.terminal{background:#000;border-radius:12px;padding:20px;font-family:monospace;color:#00ff9d;font-size:14px;min-height:240px}
+
+/* SECTION */
+.section{max-width:1200px;margin:100px auto;padding:0 40px}
+.section h2{font-size:34px;margin-bottom:20px}
+.section p{color:var(--muted);line-height:1.7}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.card{background:var(--card);padding:28px;border-radius:var(--radius);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 40px rgba(23,147,209,0.2)}
+.card h3{margin-top:0}
+.card p{color:var(--muted);font-size:14px}
+
+/* INSTALL STEPS */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+.code{background:#000;padding:18px;border-radius:12px;font-family:monospace;color:#00ff9d;font-size:13px}
+
+/* SPECS */
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
+.spec-box{background:var(--card);padding:20px;border-radius:var(--radius)}
+
+footer{margin-top:120px;padding:40px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.05)}
+
+@media(max-width:900px){
+.hero{grid-template-columns:1fr}
+.features{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+.specs{grid-template-columns:1fr}
+nav ul{display:none}
+.hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- CENTER LOGO -->
+<div style="text-align:center;margin-top:30px">
+<img src="archlinux.png" alt="Arch Linux Logo" style="width:120px;display:block;margin:0 auto">
+<h1 style="margin:15px 0 0 0;font-size:28px">Arch Linux</h1>
+</div>
+
+<header class="nav">
+<div style="display:flex;align-items:center;gap:14px">
+<div class="logo">A</div>
+<div>
+<div style="font-weight:700">Arch web</div>
+<div style="font-size:11px;color:var(--muted)">I use Arch, btw</div>
+</div>
+</div>
+<nav>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#history">History</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#spec">Specs</a></li>
+</ul>
+</nav>
+<a href="https://archlinux.org/download/" target="_blank" class="btn-outline">Download ISO</a>
+</header>
+
+<section class="hero">
+<div>
+<h1>Power. Control. <span style="color:var(--accent)">Arch Linux</span></h1>
+<p>Arch Linux adalah distro Linux ringan dan fleksibel yang mengikuti prinsip KISS (Keep It Simple, Stupid). Cocok buat developer, power user, dan orang yang pengen kontrol penuh atas sistemnya.</p>
+<a href="#about" class="btn-main">Explore Arch</a>
+</div>
+<div class="hero-card">
+<div class="terminal" id="terminal"></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>Apa itu Arch Linux?</h2>
+<p><strong>Arch Linux</strong> adalah distribusi GNU/Linux independen berbasis model <em>rolling release</em> yang berfokus pada kesederhanaan, transparansi, dan kontrol penuh oleh pengguna. Filosofi utamanya adalah <strong>KISS (Keep It Simple, Stupid)</strong> — bukan berarti mudah untuk pemula, tetapi sederhana secara struktur dan desain.</p>
+
+<p>Berbeda dengan distro seperti Ubuntu atau Fedora yang sudah menyertakan banyak paket bawaan, Arch hadir dalam keadaan sangat minimal. Setelah instalasi, kamu hanya mendapatkan sistem dasar (base system). Semua desktop environment, driver, aplikasi, hingga tools development dipasang manual sesuai kebutuhan.</p>
+
+<p>Arch menggunakan package manager bernama <strong>pacman</strong> yang cepat dan efisien. Selain repository resmi (core, extra, community), Arch juga terkenal dengan <strong>AUR (Arch User Repository)</strong> — repositori komunitas berisi ribuan paket tambahan yang bisa di-build menggunakan makepkg atau AUR helper seperti yay.</p>
+
+<p>Karena model rolling release, pengguna selalu mendapatkan kernel dan software terbaru tanpa perlu upgrade versi distro (tidak ada Arch 1.0, 2.0, dll). Cukup jalankan:</p>
+
+<div class="code">
+sudo pacman -Syu
+</div>
+
+<p>dan sistem akan selalu up to date.</p>
+
+<div class="features">
+<div class="card"><h3>Rolling Release</h3><p>Tidak ada reinstall versi baru. Update terus menerus ke versi terbaru.</p></div>
+<div class="card"><h3>Full Control</h3><p>User menentukan sendiri bootloader, filesystem, desktop environment, bahkan kernel.</p></div>
+<div class="card"><h3>Arch Wiki</h3><p>Salah satu dokumentasi Linux terbaik dan terlengkap di dunia open-source.</p></div>
+</div>
+</section>
+
+<section class="section" id="history">
+<h2>Sejarah Singkat</h2>
+<p>Arch Linux dibuat oleh Judd Vinet pada tahun 2002. Tujuannya adalah membuat distro yang sederhana, ringan, dan fleksibel dibanding distro lain saat itu. Sekarang Arch dikembangkan oleh komunitas global yang aktif dan solid.</p>
+</section>
+
+<section class="section" id="install">
+<h2>Cara Install Arch Linux (Super Detail)</h2>
+
+<div style="margin-bottom:30px">
+<a href="https://wiki.archlinux.org/title/Installation_guide" target="_blank" class="btn-main">Guide Installation Arch</a>
+</div>
+
+<h3>Versi 1 — Menggunakan archinstall (Semi Otomatis)</h3>
+<div class="steps">
+<div class="code">
+1. Boot dari USB Arch ISO
+2. Pilih Arch Linux (x86_64, UEFI)
+3. Pastikan internet aktif:
+   ping archlinux.org
+4. Jalankan perintah:
+   archinstall
+5. Pilih bahasa & keyboard
+6. Pilih disk target
+7. Pilih filesystem (ext4 recommended)
+8. Buat user + password
+9. Pilih desktop environment (GNOME/KDE/XFCE atau none)
+10. Pilih profile (minimal / desktop)
+11. Confirm install
+12. Tunggu proses selesai
+13. Reboot
+</div>
+<div>
+<p>Metode ini cocok buat pemula yang ingin install cepat tanpa setting manual terlalu banyak. Script <strong>archinstall</strong> akan memandu kamu lewat menu interaktif.</p>
+<p>Pastikan memilih disk yang benar agar tidak salah format.</p>
+</div>
+</div>
+
+<h3 style="margin-top:60px">Versi 2 — Manual Full Terminal (Advanced)</h3>
+<div class="steps">
+<div class="code">
+# 1. Cek koneksi internet
+ip a
+ping archlinux.org
+
+# 2. Partition disk
+fdisk /dev/sda
+
+# 3. Format partition
+mkfs.ext4 /dev/sda2
+mkswap /dev/sda3
+swapon /dev/sda3
+
+# 4. Mount filesystem
+mount /dev/sda2 /mnt
+
+# 5. Install base system
+pacstrap /mnt base linux linux-firmware nano
+
+# 6. Generate fstab
+genfstab -U /mnt >> /mnt/etc/fstab
+
+# 7. Chroot ke system baru
+arch-chroot /mnt
+
+# 8. Set timezone
+ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
+hwclock --systohc
+
+# 9. Set locale
+nano /etc/locale.gen
+locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+
+# 10. Set hostname
+echo "archpc" > /etc/hostname
+
+# 11. Install bootloader (GRUB contoh BIOS)
+pacman -S grub
+grub-install /dev/sda
+grub-mkconfig -o /boot/grub/grub.cfg
+
+# 12. Set root password
+passwd
+
+# 13. Exit & reboot
+exit
+umount -R /mnt
+reboot
+</div>
+<div>
+<p>Metode manual memberikan kontrol penuh terhadap sistem. Kamu belajar cara kerja partisi, mount, bootloader, dan konfigurasi Linux dari dasar.</p>
+<p>Untuk UEFI, perlu membuat EFI partition (FAT32) dan mount ke <strong>/boot/efi</strong> sebelum install GRUB.</p>
+<p>Setelah reboot, kamu bisa install desktop environment dengan:</p>
+<div class="code">
+pacman -S xorg gnome gnome-extra
+systemctl enable gdm
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="spec">
+<h2>Minimum Requirements</h2>
+<div class="specs">
+<div class="spec-box">
+<strong>CPU:</strong>
+<p>64-bit processor (x86_64)</p>
+</div>
+<div class="spec-box">
+<strong>RAM:</strong>
+<p>Minimum 512MB (2GB recommended)</p>
+</div>
+<div class="spec-box">
+<strong>Storage:</strong>
+<p>Minimum 2GB (20GB recommended)</p>
+</div>
+<div class="spec-box">
+<strong>Internet:</strong>
+<p>Dibutuhkan untuk install awal</p>
+</div>
+</div>
+</section>
+
+<footer>
+© <span id="year"></span> Arch Elite Project — Not affiliated with official Arch Linux.
+</footer>
+
+<!-- EXTRA SECTIONS -->
+<section class="section">
+<h2>AUR (Arch User Repository)</h2>
+<p>AUR adalah repositori komunitas berisi ribuan paket tambahan yang tidak tersedia di repository resmi. User dapat mengunduh PKGBUILD dan membangun paket secara manual menggunakan makepkg atau AUR helper seperti yay.</p>
+<div class="code">
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+</div>
+</section>
+
+<section class="section">
+<h2>Kenapa Developer Suka Arch?</h2>
+<div class="features">
+<div class="card"><h3>Latest Kernel</h3><p>Cocok untuk testing fitur kernel terbaru dan driver terbaru.</p></div>
+<div class="card"><h3>Custom Environment</h3><p>Bisa pakai i3, Hyprland, GNOME, KDE, atau window manager minimal.</p></div>
+<div class="card"><h3>Belajar Linux Dalam</h3><p>Install manual bikin ngerti boot process, partitioning, systemd, dll.</p></div>
+</div>
+</section>
+
+<button onclick="toggleMode()" style="position:fixed;bottom:30px;right:30px;padding:12px 18px;border:none;border-radius:12px;background:var(--accent);font-weight:700;cursor:pointer">Toggle Mode</button>
+
+<script>
+// Typing terminal effect
+const text = `$ sudo pacman -Syu
+:: Synchronizing package databases...
+:: Starting full system upgrade...
+ there is nothing to do
+$ `;
+let i = 0;
+function type(){
+ if(i < text.length){
+   document.getElementById('terminal').innerHTML += text.charAt(i);
+   i++;
+   setTimeout(type,20);
+ }
+}
+type();
+
+// Dark/Light toggle
+function toggleMode(){
+ if(document.body.style.background.includes('#ffffff')){
+   document.body.style.background='radial-gradient(circle at top,#0f1c2a,#060b10 60%)';
+   document.body.style.color='white';
+ } else {
+   document.body.style.background='#ffffff';
+   document.body.style.color='#000000';
+ }
+}
+
+// Simple particle background
+const canvas = document.createElement('canvas');
+document.body.appendChild(canvas);
+canvas.style.position='fixed';
+canvas.style.top=0;
+canvas.style.left=0;
+canvas.style.zIndex='-1';
+const ctx = canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<60;i++){
+ particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1});
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='rgba(23,147,209,0.5)';
+ particles.forEach(p=>{
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fill();
+ });
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+
+
+<!-- GLASS NAVBAR -->
+<nav style="position:fixed;top:0;width:100%;backdrop-filter:blur(15px);background:rgba(0,0,0,0.4);padding:15px;display:flex;justify-content:center;gap:40px;z-index:1000">
+<a href="#home" style="color:white;text-decoration:none;font-weight:600">Home</a>
+<a href="#about" style="color:white;text-decoration:none;font-weight:600">About</a>
+<a href="#install" style="color:white;text-decoration:none;font-weight:600">Install</a>
+<a href="#community" style="color:white;text-decoration:none;font-weight:600">Community</a>
+</nav>
+
+<style>
+html{scroll-behavior:smooth}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(23,147,209,0.7);transition:0.3s}
+.stat-box{background:rgba(255,255,255,0.05);padding:25px;border-radius:20px;text-align:center}
+.stat-number{font-size:32px;font-weight:800;color:var(--accent)}
+</style>
+
+<!-- SYSTEM STATS -->
+<section class="section" id="community">
+<h2>Arch System Stats (Demo)</h2>
+<div class="features">
+<div class="stat-box"><div class="stat-number" id="kernel">6.7.4</div><div>Kernel Version</div></div>
+<div class="stat-box"><div class="stat-number" id="packages">12432</div><div>Official Packages</div></div>
+<div class="stat-box"><div class="stat-number" id="aur">90000+</div><div>AUR Packages</div></div>
+</div>
+</section>
+
+<!-- INTERACTIVE TERMINAL -->
+<section class="section">
+<h2>Interactive Terminal</h2>
+<div class="terminal" id="interactive"></div>
+<input id="commandInput" placeholder="Type a command like 'neofetch' or 'pacman -Syu'" style="width:100%;padding:15px;border-radius:12px;border:none;margin-top:10px">
+</section>
+
+<script>
+const input = document.getElementById('commandInput');
+const interactive = document.getElementById('interactive');
+
+input.addEventListener('keydown', function(e){
+ if(e.key === 'Enter'){
+   const cmd = input.value.trim();
+   interactive.innerHTML += `<div>> ${cmd}</div>`;
+   if(cmd === 'neofetch'){
+     interactive.innerHTML += `<div>Arch Linux x86_64</div><div>WM: Hyprland</div><div>Shell: bash</div>`;
+   } else if(cmd === 'pacman -Syu'){
+     interactive.innerHTML += `<div>:: Synchronizing package databases...</div><div>:: System up to date</div>`;
+   } else {
+     interactive.innerHTML += `<div>command not found</div>`;
+   }
+   input.value='';
+   interactive.scrollTop = interactive.scrollHeight;
+ }
+});
+
+// Animate stats
+function animateValue(id, start, end, duration) {
+ let range = end - start;
+ let current = start;
+ let increment = end > start? 1 : -1;
+ let stepTime = Math.abs(Math.floor(duration / range));
+ let obj = document.getElementById(id);
+ let timer = setInterval(function() {
+     current += increment;
+     obj.textContent = current;
+     if (current == end) clearInterval(timer);
+ }, stepTime);
+}
+animateValue("packages",10000,12432,2000);
+</script>
+
+
+
+<!-- ULTRA SMOOTH ANIMATION SYSTEM -->
+<script>
+// ===== Smooth Reveal On Scroll =====
+const revealElements = document.querySelectorAll('.section, .card, .stat-box');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0px)';
+    }
+  });
+},{ threshold: 0.15 });
+
+revealElements.forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(60px)';
+  el.style.transition = 'all 1s cubic-bezier(0.16,1,0.3,1)';
+  observer.observe(el);
+});
+
+// ===== Parallax Background Movement =====
+document.addEventListener('mousemove', (e) => {
+  const x = (window.innerWidth / 2 - e.pageX) / 40;
+  const y = (window.innerHeight / 2 - e.pageY) / 40;
+  document.body.style.backgroundPosition = `${x}px ${y}px`;
+});
+
+// ===== Smooth Button Hover Effect =====
+const buttons = document.querySelectorAll('.btn-main, button');
+buttons.forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    btn.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.3), var(--accent))`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.background = 'var(--accent)';
+  });
+});
+
+// ===== Ultra Smooth Scroll Inertia =====
+let scrollY = 0;
+let targetScrollY = 0;
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+function smoothScroll(){
+  scrollY += (targetScrollY - scrollY) * 0.08;
+  document.body.style.transform = `translateY(${-scrollY}px)`;
+  requestAnimationFrame(smoothScroll);
+}
+
+smoothScroll();
+</script>
+
+
+
+<!-- ===== CINEMATIC LOADER ===== -->
+<div id="loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;align-items:flex-start;justify-content:flex-start;padding:30px;z-index:9999;flex-direction:column;color:#00ff9f;font-family:monospace;font-size:14px">
+<div id="bootText" style="text-align:left"></div>
+</div>
+</div>
+
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+// ===== Boot Loader Animation =====
+const bootLines = [
+"[ OK ] Loading initial ramdisk...",
+"[ OK ] Booting to Arch Linux...",
+"[ OK ] Starting systemd services...",
+"[ OK ] Detecting hardware modules...",
+"[ OK ] Mounting root filesystem...",
+"Welcome to Arch Linux!",
+];
+let bootIndex = 0;
+function bootSequence(){
+ if(bootIndex < bootLines.length){
+   document.getElementById('bootText').innerHTML += bootLines[bootIndex] + '<br>';
+   bootIndex++;
+   setTimeout(bootSequence,500);
+ } else {
+   gsap.to('#loader',{opacity:0,duration:1,onComplete:()=>document.getElementById('loader').style.display='none'});
+ }
+}
+bootSequence();
+
+// After loader disappears show tagline
+setTimeout(()=>{
+  const tagline = document.createElement('div');
+  tagline.innerHTML = "<h2 id='mainTagline' style='text-align:center;margin-top:40px;position:relative;display:inline-block'>Customizeable, Minimalist, All in code, All for you</h2>";
+  tagline.style.opacity = 0;
+  tagline.style.transition = "opacity 2s ease";
+  const logoSection = document.querySelector('body > div');
+  if(logoSection){
+    logoSection.appendChild(tagline);
+  } else {
+    document.body.prepend(tagline);
+  }
+  setTimeout(()=>{ 
+    tagline.style.opacity = 1; 
+
+    const text = document.getElementById('mainTagline');
+
+    // Typing effect
+    const original = text.innerText;
+    text.innerText = '';
+    let i = 0;
+    function typeTag(){
+      if(i < original.length){
+        text.innerText += original.charAt(i);
+        i++;
+        setTimeout(typeTag,40);
+      }
+    }
+    typeTag();
+
+    // Neon pulse
+    setInterval(()=>{
+      text.style.textShadow = '0 0 10px #1793d1, 0 0 20px #1793d1';
+      setTimeout(()=>{text.style.textShadow='0 0 2px #1793d1';},500);
+    },1500);
+
+    // Glitch effect
+    setInterval(()=>{
+      text.style.transform = 'skewX('+(Math.random()*10-5)+'deg)';
+      setTimeout(()=>{text.style.transform='skewX(0deg)';},100);
+    },3000);
+
+},300);
+}, bootLines.length * 500 + 1200);
+
+// ===== GSAP Scroll Cinematic =====
+gsap.utils.toArray('.section').forEach(section => {
+ gsap.from(section,{
+   opacity:0,
+   y:100,
+   duration:1.2,
+   ease:'power4.out',
+   scrollTrigger:{trigger:section,start:'top 80%'}
+ });
+});
+
+// ===== 3D Tilt Effect =====
+document.querySelectorAll('.card, .stat-box').forEach(card=>{
+ card.addEventListener('mousemove',e=>{
+   const rect = card.getBoundingClientRect();
+   const x = e.clientX - rect.left;
+   const y = e.clientY - rect.top;
+   const centerX = rect.width/2;
+   const centerY = rect.height/2;
+   const rotateX = ((y-centerY)/20);
+   const rotateY = ((centerX-x)/20);
+   card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+ });
+ card.addEventListener('mouseleave',()=>{
+   card.style.transform='rotateX(0) rotateY(0) scale(1)';
+ });
+});
+
+// ===== Split Text Animation =====
+document.querySelectorAll('h2').forEach(title=>{
+ const text = title.innerText;
+ title.innerText = '';
+ text.split('').forEach(char=>{
+   const span = document.createElement('span');
+
+   if(char === " "){
+      span.innerHTML = "&nbsp;";
+   } else {
+      span.innerText = char;
+   }
+
+   span.style.display = 'inline-block';
+   title.appendChild(span);
+ });
+});
+
+
+// ===== Animated Mesh Gradient Background =====
+let meshAngle = 0;
+function animateMesh(){
+ meshAngle += 0.002;
+ document.body.style.background = `radial-gradient(circle at ${50+Math.sin(meshAngle)*20}% ${50+Math.cos(meshAngle)*20}%, #1793d1, #0f1c2a 60%)`;
+ requestAnimationFrame(animateMesh);
+}
+animateMesh();
+
+</script>
+
+</body>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
